@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "author": "ARGUS-32",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "ultrasonico", "top": -140, "left": -40, "attrs": {} },
+    { "type": "wokwi-resistor", "id": "r1", "top": 60, "left": 140, "attrs": { "value": "1000" } },
+    { "type": "wokwi-led", "id": "motor_vibrador", "top": 60, "left": 210, "attrs": { "color": "orange", "label": "Motor Vibrador (19)" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "esp:5V", "ultrasonico:VCC", "red", [ "v-20", "h-60" ] ],
+    [ "esp:GND.1", "ultrasonico:GND", "black", [ "v-10", "h-40" ] ],
+    [ "esp:5", "ultrasonico:TRIG", "green", [ "h30", "v-110", "h-90" ] ],
+    [ "esp:18", "ultrasonico:ECHO", "blue", [ "h45", "v-125", "h-95" ] ],
+
+    [ "esp:19", "r1:1", "orange", [ "v0" ] ],
+    [ "r1:2", "motor_vibrador:A", "orange", [ "v0" ] ],
+    [ "motor_vibrador:C", "esp:GND.2", "black", [ "v40", "h-120" ] ]
+  ],
+  "dependencies": {}
+}
